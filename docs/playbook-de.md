@@ -25,16 +25,17 @@ Die Tickets liegen in [../issues](../issues), die Einrichtung in
 
 ## Vor dem Start
 
-Teams zu zweit oder zu dritt. Ein Branch pro Team, abgezweigt von `jdk-21`, für den
+Teams zu zweit oder zu dritt. Ein Branch pro Team, abgezweigt von `jdk-25`, für den
 ganzen Tag.
 
 ```bash
-git switch -c training jdk-21
+git switch -c training jdk-25
 ./mvnw -B -ntp clean verify        # ohne lokales JDK: docker compose run --rm verify
 ```
 
 Erwartet: `Tests run: 13, Failures: 0` und `BUILD SUCCESS`. Kein `-q` verwenden.
-Das `WARN` zu `must not be empty` ist kein Fehler.
+Das `WARN` zu `must not be empty` und die `WARNING`-Zeilen der JVM sind keine
+Fehler.
 
 Ohne lokales JDK ersetzt `docker compose run --rm verify` jede `./mvnw`-Zeile.
 Schreibt den Befehl in H2 in eure `AGENTS.md`.

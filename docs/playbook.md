@@ -25,15 +25,16 @@ API in [api.md](api.md).
 
 ## Before you start
 
-Teams of two or three. One branch per team, off `jdk-21`, for the whole day.
+Teams of two or three. One branch per team, off `jdk-25`, for the whole day.
 
 ```bash
-git switch -c training jdk-21
+git switch -c training jdk-25
 ./mvnw -B -ntp clean verify        # no local JDK: docker compose run --rm verify
 ```
 
 Expected: `Tests run: 13, Failures: 0` and `BUILD SUCCESS`. Don't use `-q`. The
-`WARN` about `must not be empty` is not an error.
+`WARN` about `must not be empty` and the `WARNING` lines from the JVM are not
+errors.
 
 Without a local JDK, `docker compose run --rm verify` replaces every `./mvnw`
 line. Put that command in your `AGENTS.md` in H2.
